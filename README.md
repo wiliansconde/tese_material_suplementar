@@ -5,15 +5,15 @@ Este repositório reúne os artefatos da avaliação experimental, o pacote de r
 | Seção da tese | Material | Localização |
 |---|---|---|
 | Apêndice A.1 — Artefatos de Reprodução Experimental | Execução das consultas Q1 a Q11, diagnóstico do MongoDB e resultados consolidados | [experimento/](experimento/) |
-| Capítulo 6 e Apêndice A.3 — Integração de instrumentos | Testador local com plugin do POEMAS, catálogo executável, contratos, dependências e amostra TRK | [integracao/Tester_Plugins_MackSun.zip](integracao/Tester_Plugins_MackSun.zip) |
+| Capítulo 6 e Apêndice A.3 — Integração de instrumentos | Testador local com plugin do POEMAS, catálogo executável, contratos, dependências e amostra TRK | [integracao/Tester_Plugins_MackSun/](integracao/Tester_Plugins_MackSun/) |
 | Apêndice A.4 — Instrument Catalog | Configurações de referência do POEMAS e do SST, reunidas em um array JSON com os caminhos locais removidos e o host substituído por `localhost` | [configuracao/instrument_catalog.json](configuracao/instrument_catalog.json) |
 | Apêndice A.7 — Especificação Funcional do Portal Científico | Especificação e protótipos do portal MackSun | [portal/portal_escopo.pdf](portal/portal_escopo.pdf) |
 
 ## Execução do exemplo de integração
 
-Extraia `Tester_Plugins_MackSun.zip` e consulte o `README.md` incluído. A amostra TRK e o catálogo executável do POEMAS estão no pacote. Na raiz `tester_macksun/`, instale as dependências com `python -m pip install -r requirements.txt` e execute `python testar_plugin.py`.
+Obtenha uma cópia local do repositório e abra um terminal em `integracao/Tester_Plugins_MackSun/`. A amostra TRK e o catálogo executável do POEMAS estão nessa pasta. Instale as dependências com `python -m pip install -r requirements.txt` e execute `python testar_plugin.py`.
 
-O arquivo `configuracao/instrument_catalog.json` reúne dois instrumentos para consulta. Para o testador, use o documento individual do POEMAS que acompanha o ZIP.
+O arquivo `configuracao/instrument_catalog.json` reúne dois instrumentos para consulta. Para o testador, use o documento individual do POEMAS disponível na pasta do testador.
 
 ## Reprodução experimental
 
