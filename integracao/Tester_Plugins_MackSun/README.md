@@ -4,14 +4,15 @@ Executa a integração local com o plugin do POEMAS, um arquivo TRK real e o doc
 
 ## Preparar e executar
 
-1. Extraia o pacote. Use Python 3.12 ou 3.13.
+1. Em uma cópia local do repositório, abra um terminal em
+   `integracao/Tester_Plugins_MackSun/`. Use Python 3.12 ou 3.13.
 2. O TRK real `SunTrack_241001_110508.TRK` está incluído em
    `data/poemas/inbox/2024/M10/D01/`. Para usar outro TRK do POEMAS,
    ajuste `ARQUIVO_BRUTO` em `parametros.py`. Mantenha um diretório
    chamado `data` no caminho absoluto e preserve o nome original do TRK.
    O plugin usa o diretório para preencher `FILEPATH` e o nome do
    arquivo para identificar a data da observação.
-3. A partir da raiz do pacote, execute:
+3. Na pasta `Tester_Plugins_MackSun/`, execute:
 
    ```sh
    python -m pip install -r requirements.txt
@@ -23,7 +24,7 @@ A configuração inicial usa a fonte `RAW_10ms`. Os resultados ficam em `saida/r
 ## Estrutura
 
 ```text
-tester_macksun/
+Tester_Plugins_MackSun/
 ├── README.md
 ├── requirements.txt
 ├── parametros.py
