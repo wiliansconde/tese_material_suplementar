@@ -1,0 +1,27 @@
+# crontab.exemplo
+# Operacao continua do Passo 9 do Capitulo 7, para o POEMAS.
+# Os valores abaixo sao os da implantacao de referencia (MackSun) e estao alinhados com
+# docker-compose.cluster.yml, pipeline.env.exemplo e 02_inserir_catalogo.js.
+# Ajuste-os se a instituicao usar outros caminhos, rede ou imagem. Instale com: crontab -e
+# O flock impede que um ciclo comece antes de o anterior terminar.
+
+# Rede e roteador criados pelo docker-compose.cluster.yml
+REDE=macksun-cluster
+# Imagem construida no Passo 2
+IMAGEM=macksun-pipeline:1.0
+# Arquivo criado a partir de pipeline.env.exemplo, fora do repositorio
+ENV=/etc/macksun/pipeline.env
+# Pasta de entrada do POEMAS, montada em /data (Passo 3)
+ENTRADA_POEMAS=/mnt/cl/prj/craam/instrument_native_raw/poemas/inbox
+# Raiz de publicacao: deve ser igual a publication.nfs_root_path no catalogo
+PRODUTOS=/mnt/cl/prj/craam/products
+LOGS=/var/log/macksun
+
+# 0. Transferencia (JOB 00). No MackSun, e agendada no ambiente de geracao, com rsync,
+#    e entrega os arquivos do dia em $ENTRADA_POEMAS/<ano>/M<mes>/D<dia>/ antes das 7h.
+
+# 1. Processamento: orquestrador com os JOBs 01 a 04
+0 7 * * * flock -w 3600 /tmp/macksun.lock docker run --rm --network $REDE --env-file $ENV --memory 8g --user $(id -u):$(id -g) -v $ENTRADA_POEMAS:/data -v $PRODUTOS:$PRODUTOS $IMAGEM python -m jobs.time_series_ingestion._orchestrator /data POEMAS >> $LOGS/poemas_orquestrador.log 2>&1
+
+# 2. Sincronizacao com o portal: JOBs 05 e 06, depois da publicacao
+0 9 * * * flock -w 3600 /tmp/macksun.lock sh -c 'docker run --rm --network $REDE --env-file $ENV --memory 8g $IMAGEM python jobs/time_series_ingestion/job_05_sync_exported_files_to_cloud.py && docker run --rm --network $REDE --env-file $ENV --memory 8g $IMAGEM python jobs/time_series_ingestion/job_06_sync_processed_file_trace_to_cloud.py' >> $LOGS/sincronizacao.log 2>&1

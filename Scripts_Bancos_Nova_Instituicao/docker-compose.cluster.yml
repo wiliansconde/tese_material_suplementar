@@ -1,0 +1,92 @@
+# docker-compose.cluster.yml
+# Cluster MongoDB 8.0 com sharding, no formato descrito no Passo 1 do Capitulo 7:
+# 3 servidores de configuracao, 4 shards e 1 roteador (mongos), 8 conteineres.
+# Os limites de memoria seguem a Tabela 7.3: 3 GiB para os servidores de configuracao,
+# 11 GiB para os shards e 2 GiB para o mongos, 16 GiB no total.
+# Ajuste os limites ao dimensionamento da sua instituicao (Secao 7.1.2).
+#
+# Uso:
+#   DADOS_MONGO=/caminho/no/disco/local docker compose -f docker-compose.cluster.yml up -d
+#   e depois o 00_inicializar_cluster.js (ver README.md).
+#
+# Cada shard e um replica set de um membro. O cache do WiredTiger usa o padrao do
+# MongoDB 8 (cerca de metade do limite do conteiner menos 1 GiB). Para fixar o valor,
+# descomente --wiredTigerCacheSizeGB nos shards.
+
+x-mongo: &mongo
+  image: mongo:8.0
+  restart: unless-stopped
+  networks: [cluster]
+  logging:
+    driver: json-file
+    options: { max-size: "50m", max-file: "5" }
+  healthcheck:
+    test: ["CMD-SHELL", "mongosh --quiet --port 27017 --eval 'db.adminCommand({ping:1}).ok' | grep -q 1"]
+    interval: 5s
+    timeout: 3s
+    retries: 30
+
+networks:
+  cluster:
+    name: macksun-cluster
+    driver: bridge
+
+services:
+  configsvr1:
+    <<: *mongo
+    container_name: configsvr1
+    mem_limit: 1g
+    command: mongod --configsvr --replSet configReplSet --port 27017 --bind_ip_all --dbpath /data/db
+    volumes: ["${DADOS_MONGO:-./dados}/configsvr1:/data/db"]
+
+  configsvr2:
+    <<: *mongo
+    container_name: configsvr2
+    mem_limit: 1g
+    command: mongod --configsvr --replSet configReplSet --port 27017 --bind_ip_all --dbpath /data/db
+    volumes: ["${DADOS_MONGO:-./dados}/configsvr2:/data/db"]
+
+  configsvr3:
+    <<: *mongo
+    container_name: configsvr3
+    mem_limit: 1g
+    command: mongod --configsvr --replSet configReplSet --port 27017 --bind_ip_all --dbpath /data/db
+    volumes: ["${DADOS_MONGO:-./dados}/configsvr3:/data/db"]
+
+  shard1:
+    <<: *mongo
+    container_name: shard1
+    mem_limit: 2816m
+    command: mongod --shardsvr --replSet shard1ReplSet --port 27017 --bind_ip_all --dbpath /data/db # --wiredTigerCacheSizeGB 1
+    volumes: ["${DADOS_MONGO:-./dados}/shard1:/data/db"]
+
+  shard2:
+    <<: *mongo
+    container_name: shard2
+    mem_limit: 2816m
+    command: mongod --shardsvr --replSet shard2ReplSet --port 27017 --bind_ip_all --dbpath /data/db # --wiredTigerCacheSizeGB 1
+    volumes: ["${DADOS_MONGO:-./dados}/shard2:/data/db"]
+
+  shard3:
+    <<: *mongo
+    container_name: shard3
+    mem_limit: 2816m
+    command: mongod --shardsvr --replSet shard3ReplSet --port 27017 --bind_ip_all --dbpath /data/db # --wiredTigerCacheSizeGB 1
+    volumes: ["${DADOS_MONGO:-./dados}/shard3:/data/db"]
+
+  shard4:
+    <<: *mongo
+    container_name: shard4
+    mem_limit: 2816m
+    command: mongod --shardsvr --replSet shard4ReplSet --port 27017 --bind_ip_all --dbpath /data/db # --wiredTigerCacheSizeGB 1
+    volumes: ["${DADOS_MONGO:-./dados}/shard4:/data/db"]
+
+  mongos:
+    <<: *mongo
+    container_name: mongos
+    mem_limit: 2g
+    command: mongos --configdb configReplSet/configsvr1:27017,configsvr2:27017,configsvr3:27017 --port 27017 --bind_ip_all
+    depends_on: [configsvr1, configsvr2, configsvr3]
+    # Publique a porta apenas se for preciso acessar o roteador fora da rede do Docker,
+    # e somente na interface local:
+    # ports: ["127.0.0.1:27017:27017"]
