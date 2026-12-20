@@ -1,6 +1,6 @@
 # Material suplementar da tese MackSun
 
-Este repositório reúne os artefatos da avaliação experimental, o pacote de referência para integração de instrumentos e a documentação técnica do MackSun.
+Este repositório reúne os artefatos da avaliação experimental, o pacote de referência para integração de instrumentos, o pacote de implantação em outra instituição e a documentação técnica do MackSun.
 
 | Seção da tese | Material | Localização |
 |---|---|---|
@@ -21,6 +21,8 @@ O arquivo `configuracao/instrument_catalog.json` reúne dois instrumentos para c
 O script `query_benchmark_runner.js` pressupõe que a coleção do cenário escolhido já esteja carregada no MongoDB. Selecione a topologia e o volume nas variáveis `BENCHMARK_ARCHITECTURE` e `BENCHMARK_VOLUME`. Os cenários e o protocolo estão descritos no Capítulo 3. A planilha contém os resultados consolidados.
 
 ## Repositórios da implementação (Apêndice A.4)
+
+O código da implementação está com acesso restrito nesta etapa da pesquisa e será aberto em etapa posterior. Os endereços abaixo são os indicados na tese.
 
 - [Pipeline científico](https://github.com/wiliansconde/macksunservices)
 - [Backend](https://github.com/wiliansconde/MackSunBack)
