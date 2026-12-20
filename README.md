@@ -7,7 +7,7 @@ Este repositório reúne os artefatos da avaliação experimental, o pacote de r
 | Artefatos de Reprodução Experimental (Apêndice A.1) | Execução das consultas Q1 a Q11, diagnóstico do MongoDB e resultados consolidados | [experimento/](experimento/) |
 | Artefatos de Integração de Instrumentos (Capítulo 6 e Apêndice A.2) | Testador local com plugin do POEMAS, catálogo executável, contratos, dependências e amostra TRK | [integracao/Tester_Plugins_MackSun/](integracao/Tester_Plugins_MackSun/) |
 | Instrument Catalog (Apêndice A.2.1) | Configurações de referência do POEMAS e do SST, reunidas em um array JSON com os caminhos locais removidos e o host substituído por `localhost` | [configuracao/instrument_catalog.json](configuracao/instrument_catalog.json) |
-| Especificação Funcional do Portal Científico (Apêndice A.3) | Especificação e protótipos do portal MackSun | [portal/portal_escopo.pdf](portal/portal_escopo.pdf) |
+| Especificação Funcional do Portal Científico (Apêndice A.3) | Funcionalidades, perfis de acesso e administração do portal MackSun | [portal/portal_especificacao.pdf](portal/portal_especificacao.pdf) |
 | Pacote de Implantação (Capítulo 7 e Apêndice A.5) | Configuração e inicialização do cluster, scripts dos bancos e do catálogo e modelos de configuração e agendamento | [Scripts_Bancos_Nova_Instituicao/](Scripts_Bancos_Nova_Instituicao/) |
 
 ## Execução do exemplo de integração
